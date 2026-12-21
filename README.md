@@ -6,6 +6,7 @@ Web interactiva para aprender armonía con armónica diatónica.
 - Tablatura de la armónica en cualquier tonalidad, con lector de tablaturas
 - Escala pentatónica
 - Pulso, compás y acento, con metrónomo y ejercicios de respiración
-- Blues de 12 compases con turnaround y ending, usando *Down Home Blues* (Harp Attack!, 1990) de ejemplo
+- Blues de 12 compases con quick change, turnaround y ending, usando *Down Home Blues* (Harp Attack!, 1990) de ejemplo
+- Feliz Navidad en 1ª posición: la vuelta de 8 compases con los acordes y la armónica
 
 Es un solo archivo (`index.html`), sin dependencias ni compilación. Se publica con Cloudflare Pages.

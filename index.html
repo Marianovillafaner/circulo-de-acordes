@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Herramienta para aprender armonía con armónica: círculo de acordes, tablatura, pentatónica, ritmo y blues de 12 compases.">
 <title>Círculo de acordes</title>
+<meta name="claude:search" content="Herramienta interactiva para aprender armonía con armónica diatónica. Tiene un círculo de quintas con acordes mayores y menores, la tablatura de la armónica en cualquier tonalidad, la escala pentatónica, un metrónomo para practicar pulso y acento, un blues de 12 compases y la vuelta de Feliz Navidad, todo con sonido. Se ve como una hoja de acordes con grillas de compases.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -184,16 +185,25 @@ button.lk{font:inherit;cursor:pointer;color:inherit}
 .beats.mini{grid-template-columns:repeat(4,minmax(0,1fr))}
 .beats.mini .beat{padding:6px}
 .beats.mini .bn{font-size:18px}
-.b-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
-.bar{background:var(--bg);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;min-width:0;border:2px solid transparent}
-.bar small{font-size:11px;color:var(--muted)}
-.bar .rn{font-family:var(--mono);font-size:12px;color:var(--major-ink)}
-.bar b{font-family:var(--display);font-size:22px}
+.b-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px;margin-top:18px}
+.bar{position:relative;border-left:3px solid var(--major);padding:8px 6px 10px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0;transition:background .1s}
+.bar.end{border-right:3px solid var(--major)}
+.bar small{position:absolute;top:2px;left:6px;font-size:12px;color:var(--muted)}
+.bar .rn{font-family:var(--display);font-weight:700;font-size:42px;line-height:1.05;margin-top:12px;color:var(--ink)}
+.bar .rn.alt{color:var(--minor)}
+.bar b{font-family:var(--display);font-size:18px}
 .bar .hh{font-family:var(--mono);font-size:13px}
 .bar .hs{font-size:11px;color:var(--muted)}
-.bar.IV,.bar.V{background:var(--major-soft)}
-.bar.tail{border-style:dashed;border-color:var(--muted)}
-.bar.now{background:var(--major);border-color:var(--major)} .bar.now *{color:var(--surface)!important}
+.bar.tail{background:var(--bg)}
+.bar.now{background:var(--major-soft)} .bar.now .rn{color:var(--major)}
+.sheet-ly{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px;font-size:13px;color:var(--muted);text-align:center}
+.sheet-ly div{border-top:1px solid var(--line);padding-top:4px;margin:0 6px}
+.sheet-foot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:14px 0 0}
+.sheet-foot .k{color:var(--minor);font-weight:700}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.cmp div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.cmp b{font-family:var(--display);font-size:19px;display:block;margin-bottom:4px}
+.cmp p{margin:0;font-size:15px}
 .lick{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:14px}
 .lick .step-t{margin-top:0}
 .lick-row{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:10px}
@@ -214,7 +224,7 @@ button.lk{font:inherit;cursor:pointer;color:inherit}
 .song a{color:var(--major-ink)}
 .lk-sep{align-self:center;color:var(--muted);font-family:var(--mono);padding:0 4px}
 @media (max-width:820px){.pos-list,.concepts,.ctrl-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:480px){.bar{padding:8px 6px}.bar b{font-size:17px}.bar .hh{font-size:11px}.sec-h{font-size:25px}}
+@media (max-width:480px){.bar{padding:6px 3px 8px 8px}.bar .rn{font-size:28px}.bar b{font-size:15px}.bar .hh{font-size:11px}.bar .hs{display:none}.sec-h{font-size:25px}.cmp{grid-template-columns:minmax(0,1fr)}}
 .scale{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:12px}
 .scale div{text-align:center;border-radius:8px;padding:6px 0;background:var(--bg);font-size:12px;min-width:0}
 .scale div small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted)}
@@ -386,6 +396,9 @@ button.lk{font:inherit;cursor:pointer;color:inherit}
     </div>
     <div class="beats mini" id="b-beats"></div>
     <div class="b-grid" id="b-grid"></div>
+    <p class="sheet-foot"><span>↻ Después del compás 12 vuelve al 1</span><span>La zona sombreada (11 y 12) es el turnaround o el ending</span><span class="k" id="b-quick-note" hidden>IV en el compás 2 = quick change</span></p>
+    <div class="mode-row"><span class="mode-lbl">Compás 2:</span><div class="seg" role="group" id="b-quick"><button data-v="no" aria-pressed="true">I (normal)</button><button data-v="si" aria-pressed="false">IV (quick change)</button></div></div>
+    <p class="hint" style="margin:6px 0 0">El quick change pasa al IV en el compás 2 y vuelve al I en el 3. Es una variante muy común: si tu profe te mostró la grilla con un IV en el compás 2, es esta.</p>
     <div class="mode-row"><span class="mode-lbl">Compases 11 y 12:</span><div class="seg" role="group" id="b-end"><button data-v="turn" aria-pressed="true">Turnaround (vuelve a empezar)</button><button data-v="end" aria-pressed="false">Ending (termina)</button></div></div>
     <div class="lick">
       <p class="step-t" id="b-lick-t"></p>
@@ -402,6 +415,29 @@ button.lk{font:inherit;cursor:pointer;color:inherit}
     </div>
     <div class="actions"><button class="btn primary" id="b-start" style="--accent:var(--major)">▶ Tocar el blues</button></div>
     <p class="hint">Cómo practicarlo: primero tocá solo el acorde de la armónica en el pulso 1 de cada compás. Cuando te salga, tocá en los pulsos 2 y 4. Después sumá el lick de los compases 11 y 12. Contar 1-2-3-4 en cada compás te ayuda a no perderte.</p>
+  </section>
+  <section class="card" id="navidad">
+    <p class="eyebrow">Canción de ejemplo · 1ª posición</p>
+    <h2 class="sec-h">Feliz Navidad</h2>
+    <p class="hint" style="margin-top:0;max-width:72ch">Canción de José Feliciano (1970). La grabación original está en Re mayor. No es un blues: es una vuelta de 8 compases que se repite toda la canción, en la parte en español y en la parte en inglés. Se toca en 1ª posición, con la armónica en la misma tonalidad que el piano.</p>
+    <div class="mode-row"><span class="mode-lbl">Elegí tu armónica:</span><div class="seg" role="group" id="fn-key"><button data-v="2">Re</button><button data-v="0">Do</button><button data-v="7">Sol</button></div></div>
+    <p class="hint" id="fn-intro"></p>
+    <div class="beats mini" id="fn-beats"></div>
+    <div class="b-grid" id="fn-r1"></div>
+    <div class="sheet-ly"><div style="grid-column:span 2">Feliz Navidad</div><div style="grid-column:span 2">Feliz Navidad</div></div>
+    <div class="b-grid" id="fn-r2"></div>
+    <div class="sheet-ly"><div style="grid-column:span 4">Feliz Navidad, próspero año y felicidad</div></div>
+    <p class="sheet-foot"><span>↻ Después del compás 8 vuelve al 1</span><span class="k">vi = el acorde que no está en el blues</span></p>
+    <div class="cmp">
+      <div><b>Igual que el blues</b><p>Es una vuelta de compases que se repite, y los acordes se piensan con números romanos. Los compases 7 y 8 cierran la vuelta en el I, como los compases 11 y 12 del blues.</p></div>
+      <div><b>Distinto al blues</b><p>Son 8 compases y no 12, arranca en el IV y suma el vi. Va en 1ª posición: el I es soplar y no aspirar 1-2-3-4. Si la tocás en 2ª posición, suena a blues y choca con el piano.</p></div>
+    </div>
+    <div class="ctrl-grid" style="margin-top:16px">
+      <label class="ctrl"><span>Tempo: <b id="fn-bpm">100</b> pulsos por minuto (la grabación va a unos 148)</span><input type="range" id="fn-tempo" min="60" max="160" step="1" value="100"></label>
+      <div class="ctrl"><span>La armónica de ejemplo toca:</span><label class="chk" style="margin:0"><input type="checkbox" id="fn-harp" checked> Los acordes de cada compás</label></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="fn-start" style="--accent:var(--major)">▶ Tocar la vuelta</button><button class="btn" id="fn-penta">Improvisar: cargar la pentatónica en el lector</button></div>
+    <p class="hint">Cómo practicarla: primero tocá un acorde largo en el pulso 1 de cada compás. Después tocá acordes cortos en los pulsos 2 y 4. Para improvisar entre frases, usá la pentatónica mayor en 1ª posición (4 −4 5 6 −6 7): son 5 notas sin bends que suenan bien sobre toda la vuelta. Los acordes de cada compás son una guía aproximada: si el pianista los toca un poco distinto, seguí lo que escuchás.</p>
   </section>
 </div>
 
@@ -547,6 +583,7 @@ function render(){
   renderPenta();
   renderHarp();
   renderBlues();
+  renderNav();
 }
 
 const PROGS_M=[
@@ -799,6 +836,7 @@ function tStop(){
   const o=T.owner;T.owner=null;
   if(o==='r'){rIdx=-1;renderBeats();document.getElementById('r-start').textContent='▶ Empezar';}
   if(o==='b'){bBar=-1;bLick=-1;bBeat=-1;renderBlues();document.getElementById('b-start').textContent='▶ Tocar el blues';}
+  if(o==='f'){fBar=-1;fBeat=-1;renderNav();document.getElementById('fn-start').textContent='▶ Tocar la vuelta';}
 }
 function tStart(owner,bpm,cb){
   tStop();const a=ctx();if(!a)return false;
@@ -851,7 +889,8 @@ const BHOLES={I:{h:[-1,-2,-3,-4],s:'aspirar 1-2-3-4'},IV:{h:[1,2,3],s:'soplar 1-
 const LICKS={
   turn:[{h:-4,bar:0,at:0,len:1},{h:4,bar:0,at:1,len:1},{h:-3,bar:0,at:2,len:1},{h:-2,bar:0,at:3,len:1},{h:-1,bar:1,at:0,len:3}],
   end:[{h:-2,bar:0,at:0,len:1},{h:-3,bar:0,at:1,len:1},{h:4,bar:0,at:2,len:1},{h:-4,bar:0,at:3,len:1},{h:4,bar:1,at:0,len:1},{h:-3,bar:1,at:1,len:1},{h:-2,bar:1,at:2,len:2}]};
-function bForm(){return ['I','I','I','I','IV','IV','I','I','V','IV','I',bEnd==='turn'?'V':'I'];}
+let bQuick=false;
+function bForm(){return ['I',bQuick?'IV':'I','I','I','IV','IV','I','I','V','IV','I',bEnd==='turn'?'V':'I'];}
 function bRoot(r){const K=harpKey;return r==='I'?mod(K+7,12):r==='IV'?K:mod(K+2,12);}
 function renderBlues(){
   const K=harpKey, I=keyName(K+7), IV=keyName(K), V=keyName(K+2);
@@ -861,7 +900,9 @@ function renderBlues(){
   sw.hidden=harpKey===0;
   sw.textContent=`Ojo: elegiste una armónica en ${IV}. Para tocar junto a esta canción necesitás una en ${keyName(0)}. Tocá "Preparar la grilla" y se cambia sola.`;
   document.getElementById('b-beats').innerHTML=[0,1,2,3].map(i=>`<div class="beat ${i%2===1?'acc':''} ${bBeat===i?'now':''}"><span class="bn">${i+1}</span></div>`).join('');
-  document.getElementById('b-grid').innerHTML=bForm().map((r,k)=>`<div class="bar ${r} ${k>=10?'tail':''} ${bBar===k?'now':''}"><small>Compás ${k+1}</small><span class="rn">${r}</span><b>${keyName(bRoot(r))}</b><span class="hh">${BHOLES[r].h.map(holeTab).join(' ')}</span><span class="hs">${BHOLES[r].s}</span></div>`).join('');
+  document.getElementById('b-grid').innerHTML=bForm().map((r,k)=>`<div class="bar ${k>=10?'tail':''} ${k%4===3?'end':''} ${bBar===k?'now':''}"><small>${k+1}</small><span class="rn ${bQuick&&k===1?'alt':''}">${r}</span><b>${keyName(bRoot(r))}</b><span class="hh">${BHOLES[r].h.map(holeTab).join(' ')}</span><span class="hs">${BHOLES[r].s}</span></div>`).join('');
+  document.getElementById('b-quick-note').hidden=!bQuick;
+  document.querySelectorAll('#b-quick button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='si')===bQuick)));
   document.querySelectorAll('#b-end button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===bEnd)));
   document.getElementById('b-lick-t').textContent=bEnd==='turn'?'Turnaround: el giro para volver a empezar':'Ending: el final del blues';
   document.getElementById('b-lick-why').textContent=bEnd==='turn'
@@ -873,6 +914,7 @@ function renderBlues(){
     return sep+`<span class="lk ${bLick===k?'now':''}"><b>${holeTab(n.h)}</b><small>${holeName(n.h)}</small><small>${n.h>0?'soplar':'aspirar'} ${Math.abs(n.h)}${n.len>1?' · larga':''}</small></span>`;}).join('');
 }
 bindSeg('b-end',v=>{bEnd=v;renderBlues();});
+bindSeg('b-quick',v=>{bQuick=v==='si';renderBlues();});
 document.getElementById('song-setup').addEventListener('click',()=>{
   tStop(); harpKey=0; bEnd='turn';
   try{localStorage.setItem('circ-harp','0');}catch(e){}
@@ -901,6 +943,41 @@ document.getElementById('b-start').addEventListener('click',()=>{
       reed(a,holeSemi(n.h),t,T.spb*n.len*0.95,0.06);uiAt(t,a,()=>{bLick=k;renderBlues();});}});
   });
   if(ok) document.getElementById('b-start').textContent='■ Parar';
+});
+
+/* ---------- Feliz Navidad ---------- */
+const FN_FORM=['IV','V','I','vi','IV','V','I','I'];
+const FN_OFF={I:0,IV:5,V:7,vi:9};
+const FN_HOLES={I:{h:[4,5,6],s:'soplar 4-5-6'},IV:{h:[-4,-5,-6],s:'aspirar 4-5-6'},V:{h:[-1,-2,-3,-4],s:'aspirar 1-2-3-4'},vi:{h:[4,5,6],s:'soplar 4-5-6'}};
+let fBar=-1, fBeat=-1, fHarp=true;
+function fnName(r){return keyName(harpKey+FN_OFF[r])+(r==='vi'?'m':'');}
+function renderNav(){
+  const cell=(r,k)=>`<div class="bar ${k%4===3?'end':''} ${k>=6?'tail':''} ${fBar===k?'now':''}"><small>${k+1}</small><span class="rn ${r==='vi'?'alt':''}">${r}</span><b>${fnName(r)}</b><span class="hh">${FN_HOLES[r].h.map(holeTab).join(' ')}</span><span class="hs">${FN_HOLES[r].s}</span></div>`;
+  document.getElementById('fn-r1').innerHTML=FN_FORM.slice(0,4).map((r,k)=>cell(r,k)).join('');
+  document.getElementById('fn-r2').innerHTML=FN_FORM.slice(4).map((r,k)=>cell(r,k+4)).join('');
+  document.getElementById('fn-beats').innerHTML=[0,1,2,3].map(i=>`<div class="beat ${i%2===1?'acc':''} ${fBeat===i?'now':''}"><span class="bn">${i+1}</span></div>`).join('');
+  const K=keyName(harpKey);
+  document.getElementById('fn-intro').textContent=`Con tu armónica en ${K}, la canción está en ${K} mayor: IV = ${fnName('IV')}, V = ${fnName('V')}, I = ${K} y vi = ${fnName('vi')}. Si el pianista la toca en otra tonalidad, cambiá a la armónica de esa tonalidad.`;
+  document.querySelectorAll('#fn-key button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===harpKey)));
+}
+bindSeg('fn-key',v=>{harpKey=+v;try{localStorage.setItem('circ-harp',String(harpKey));}catch(e){}render();});
+document.getElementById('fn-harp').addEventListener('change',e=>{fHarp=e.target.checked;});
+document.getElementById('fn-tempo').addEventListener('input',e=>{const v=+e.target.value;document.getElementById('fn-bpm').textContent=v;if(T.owner==='f')T.spb=60/v;});
+document.getElementById('fn-penta').addEventListener('click',()=>{
+  document.getElementById('tab-input').value='4 -4 5 6 -6 7 6 5 -4 4'; tabPos=-1; renderTab();
+  try{document.getElementById('tab-input').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
+});
+document.getElementById('fn-start').addEventListener('click',()=>{
+  if(T.owner==='f'){tStop();return;}
+  const ok=tStart('f',+document.getElementById('fn-tempo').value,(beat,t,a)=>{
+    const bar=Math.floor(beat/4)%8, idx=beat%4, rn=FN_FORM[bar], r=mod(harpKey+FN_OFF[rn],12), iv=rn==='vi'?[0,3,7]:[0,4,7];
+    if(idx%2===0) voice(a,r-24,t,T.spb*1.8,0.13);
+    iv.forEach(x=>voice(a,r-12+x,t,0.2,idx%2===1?0.08:0.05));
+    click(a,t,idx%2===1,0.4);
+    if(fHarp&&idx===0) FN_HOLES[rn].h.forEach(h=>reed(a,holeSemi(h),t,T.spb*3.6,0.03));
+    uiAt(t,a,()=>{fBar=bar;fBeat=idx;renderNav();});
+  });
+  if(ok) document.getElementById('fn-start').textContent='■ Parar';
 });
 
 function drawKb(c){
