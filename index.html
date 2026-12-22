@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Herramienta para aprender armonía con armónica: círculo de acordes, tablatura, pentatónica, ritmo y blues de 12 compases.">
 <title>Círculo de acordes</title>
-<meta name="claude:search" content="Herramienta interactiva para aprender armonía con armónica diatónica. Tiene un círculo de quintas con acordes mayores y menores, la tablatura de la armónica en cualquier tonalidad, la escala pentatónica, un metrónomo para practicar pulso y acento, un blues de 12 compases y la vuelta de Feliz Navidad, todo con sonido. Se ve como una hoja de acordes con grillas de compases.">
+<meta name="claude:search" content="Herramienta interactiva para aprender armonía con armónica diatónica. Tiene un círculo de quintas con acordes mayores y menores, la tablatura de la armónica en cualquier tonalidad, la escala pentatónica, un metrónomo para practicar pulso y acento, un blues de 12 compases y la vuelta de Feliz Navidad, todo con sonido. Incluye Noche de paz en 3/4 con la melodía en tablatura. Se ve como una hoja de acordes con grillas de compases.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -200,6 +200,13 @@ button.lk{font:inherit;cursor:pointer;color:inherit}
 .sheet-ly div{border-top:1px solid var(--line);padding-top:4px;margin:0 6px}
 .sheet-foot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:14px 0 0}
 .sheet-foot .k{color:var(--minor);font-weight:700}
+.bar .mel{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:14px;font-weight:700;width:100%}
+.bar .mt{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.bar .ch{font-size:11px;color:var(--muted);margin-top:4px}
+.rn.IVc{color:var(--minor)}
+.beats.mini3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.beats.mini3 .beat{padding:6px}.beats.mini3 .bn{font-size:18px}
+@media (max-width:480px){.bar .mel{font-size:12px}.bar .mt{font-size:10px}.bar .ch{display:none}}
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .cmp div{background:var(--bg);border-radius:14px;padding:14px 16px}
 .cmp b{font-family:var(--display);font-size:19px;display:block;margin-bottom:4px}
@@ -439,6 +446,29 @@ button.lk{font:inherit;cursor:pointer;color:inherit}
     <div class="actions"><button class="btn primary" id="fn-start" style="--accent:var(--major)">▶ Tocar la vuelta</button><button class="btn" id="fn-penta">Improvisar: cargar la pentatónica en el lector</button></div>
     <p class="hint">Cómo practicarla: primero tocá un acorde largo en el pulso 1 de cada compás. Después tocá acordes cortos en los pulsos 2 y 4. Para improvisar entre frases, usá la pentatónica mayor en 1ª posición (4 −4 5 6 −6 7): son 5 notas sin bends que suenan bien sobre toda la vuelta. Los acordes de cada compás son una guía aproximada: si el pianista los toca un poco distinto, seguí lo que escuchás.</p>
   </section>
+  <section class="card" id="noche">
+    <p class="eyebrow">Canción de ejemplo · 1ª posición · compás de 3/4</p>
+    <h2 class="sec-h">Noche de paz</h2>
+    <p class="hint" style="margin-top:0;max-width:72ch">Villancico de Franz Xaver Gruber, de 1818. Usa solo tres acordes (I, IV y V), los mismos del blues, pero en compás de 3/4: cada compás tiene 3 pulsos y el acento va en el 1, como un vals. Se toca en 1ª posición y la melodía sale entera sin bends. Como es de dominio público, acá está completa.</p>
+    <div class="mode-row"><span class="mode-lbl">Elegí tu armónica:</span><div class="seg" role="group" id="np-key"><button data-v="2">Re</button><button data-v="0">Do</button><button data-v="7">Sol</button></div></div>
+    <p class="hint" id="np-intro"></p>
+    <div class="beats mini3" id="np-beats"></div>
+    <div class="b-grid" id="np-grid"></div>
+    <p class="sheet-foot"><span>Arriba: el acorde del compás · Abajo: las notas de la melodía y su tablatura</span><span>— = la nota sigue sonando</span><span class="k">IV en verde</span></p>
+    <div class="cmp">
+      <div><b>Igual que el blues</b><p>Los mismos tres acordes, I, IV y V. El V (compases 5-6, 17-18 y 22) es la tensión que vuelve a casa.</p></div>
+      <div><b>Distinto al blues</b><p>Son 24 compases de 3 pulsos, no 12 de 4. Va en 1ª posición: el I es soplar. La última frase termina en 4 soplado, la nota de casa.</p></div>
+    </div>
+    <div class="ctrl-grid" style="margin-top:16px">
+      <label class="ctrl"><span>Tempo: <b id="np-bpm">66</b> pulsos por minuto</span><input type="range" id="np-tempo" min="40" max="110" step="1" value="66"></label>
+      <div class="ctrl"><span>La armónica de ejemplo toca:</span>
+        <label class="chk" style="margin:0"><input type="checkbox" id="np-mel" checked> La melodía</label>
+        <label class="chk" style="margin:0"><input type="checkbox" id="np-chords"> Los acordes de cada compás</label>
+      </div>
+    </div>
+    <div class="actions"><button class="btn primary" id="np-start" style="--accent:var(--major)">▶ Tocar Noche de paz</button><button class="btn" id="np-load">Cargar la melodía en el lector</button></div>
+    <p class="hint">Cómo practicarla: contá 1-2-3 en cada compás y empezá lento. Primero tocá solo los acordes en el pulso 1 de cada compás, sosteniéndolos los 3 pulsos. Después probá la melodía, frase por frase: cada fila de la grilla es una frase. Las notas largas, como el 5 de los compases 2 y 4, duran el compás entero.</p>
+  </section>
 </div>
 
 <script>
@@ -584,6 +614,7 @@ function render(){
   renderHarp();
   renderBlues();
   renderNav();
+  renderNoche();
 }
 
 const PROGS_M=[
@@ -836,6 +867,7 @@ function tStop(){
   const o=T.owner;T.owner=null;
   if(o==='r'){rIdx=-1;renderBeats();document.getElementById('r-start').textContent='▶ Empezar';}
   if(o==='b'){bBar=-1;bLick=-1;bBeat=-1;renderBlues();document.getElementById('b-start').textContent='▶ Tocar el blues';}
+  if(o==='n'){nBar=-1;nBeat=-1;renderNoche();document.getElementById('np-start').textContent='▶ Tocar Noche de paz';}
   if(o==='f'){fBar=-1;fBeat=-1;renderNav();document.getElementById('fn-start').textContent='▶ Tocar la vuelta';}
 }
 function tStart(owner,bpm,cb){
@@ -978,6 +1010,46 @@ document.getElementById('fn-start').addEventListener('click',()=>{
     uiAt(t,a,()=>{fBar=bar;fBeat=idx;renderNav();});
   });
   if(ok) document.getElementById('fn-start').textContent='■ Parar';
+});
+
+/* ---------- Noche de paz ---------- */
+const NP_FORM=['I','I','I','I','V','V','I','I','IV','IV','I','I','IV','IV','I','I','V','V','I','I','I','V','I','I'];
+const NP_MEL=[[[6,1.5],[-6,.5],[6,1]],[[5,3]],[[6,1.5],[-6,.5],[6,1]],[[5,3]],[[-8,2],[-8,1]],[[-7,3]],[[7,2],[7,1]],[[6,3]],
+  [[-6,2],[-6,1]],[[7,1.5],[-7,.5],[-6,1]],[[6,1.5],[-6,.5],[6,1]],[[5,3]],[[-6,2],[-6,1]],[[7,1.5],[-7,.5],[-6,1]],[[6,1.5],[-6,.5],[6,1]],[[5,3]],
+  [[-8,2],[-8,1]],[[-9,1.5],[-8,.5],[-7,1]],[[7,3]],[[8,3]],[[7,1.5],[6,.5],[5,1]],[[6,1.5],[-5,.5],[-4,1]],[[4,6]],[]];
+const NP_OFF={I:0,IV:5,V:7};
+const NP_HOLES={I:{h:[4,5,6],s:'soplar 4-5-6'},IV:{h:[-4,-5,-6],s:'aspirar 4-5-6'},V:{h:[-1,-2,-3,-4],s:'aspirar 1-2-3-4'}};
+let nBar=-1, nBeat=-1, nMel=true, nChords=false;
+function renderNoche(){
+  document.getElementById('np-grid').innerHTML=NP_FORM.map((r,k)=>{
+    const m=NP_MEL[k];
+    return `<div class="bar ${k%4===3?'end':''} ${nBar===k?'now':''}"><small>${k+1}</small><span class="rn ${r==='IV'?'IVc':''}">${r}</span><b>${keyName(harpKey+NP_OFF[r])}</b><span class="mel">${m.length?m.map(n=>holeName(n[0])).join(' '):'—'}</span><span class="mt">${m.length?m.map(n=>holeTab(n[0])).join(' '):'&nbsp;'}</span><span class="ch">acorde: ${NP_HOLES[r].s}</span></div>`;}).join('');
+  document.getElementById('np-beats').innerHTML=[0,1,2].map(i=>`<div class="beat ${i===0?'acc':''} ${nBeat===i?'now':''}"><span class="bn">${i+1}</span></div>`).join('');
+  const K=keyName(harpKey);
+  document.getElementById('np-intro').textContent=`Con tu armónica en ${K}, la canción está en ${K} mayor: I = ${K}, IV = ${keyName(harpKey+5)} y V = ${keyName(harpKey+7)}. La tablatura es la misma con cualquier armónica, porque en 1ª posición los agujeros no cambian.`;
+  document.querySelectorAll('#np-key button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===harpKey)));
+}
+bindSeg('np-key',v=>{harpKey=+v;try{localStorage.setItem('circ-harp',String(harpKey));}catch(e){}render();});
+document.getElementById('np-mel').addEventListener('change',e=>{nMel=e.target.checked;});
+document.getElementById('np-chords').addEventListener('change',e=>{nChords=e.target.checked;});
+document.getElementById('np-tempo').addEventListener('input',e=>{const v=+e.target.value;document.getElementById('np-bpm').textContent=v;if(T.owner==='n')T.spb=60/v;});
+document.getElementById('np-load').addEventListener('click',()=>{
+  document.getElementById('tab-input').value=NP_MEL.flat().map(n=>holeTab(n[0]).replace('−','-')).join(' ');
+  tabPos=-1; renderTab();
+  try{document.getElementById('tab-input').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
+});
+document.getElementById('np-start').addEventListener('click',()=>{
+  if(T.owner==='n'){tStop();return;}
+  const ok=tStart('n',+document.getElementById('np-tempo').value,(beat,t,a)=>{
+    if(beat>=72) return false;
+    const bar=Math.floor(beat/3), idx=beat%3, rn=NP_FORM[bar], r=mod(harpKey+NP_OFF[rn],12);
+    if(idx===0){voice(a,r-24,t,T.spb*2.8,0.12); if(nChords) NP_HOLES[rn].h.forEach(h=>reed(a,holeSemi(h),t,T.spb*2.8,0.025));}
+    else [0,4,7].forEach(x=>voice(a,r-12+x,t,0.25,0.045));
+    click(a,t,idx===0,0.35);
+    if(nMel){let pos=0;NP_MEL[bar].forEach(n=>{if(Math.floor(pos)===idx)reed(a,holeSemi(n[0]),t+(pos-idx)*T.spb,n[1]*T.spb*0.95,0.065);pos+=n[1];});}
+    uiAt(t,a,()=>{nBar=bar;nBeat=idx;renderNoche();});
+  });
+  if(ok) document.getElementById('np-start').textContent='■ Parar';
 });
 
 function drawKb(c){
