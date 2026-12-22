@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Herramienta para aprender armonía con armónica: círculo de acordes, tablatura, pentatónica, ritmo y blues de 12 compases.">
 <title>Círculo de acordes</title>
-<meta name="claude:search" content="Herramienta interactiva para aprender armonía con armónica diatónica. Tiene un círculo de quintas con acordes mayores y menores, la tablatura de la armónica en cualquier tonalidad, la escala pentatónica, un metrónomo para practicar pulso y acento, un blues de 12 compases y la vuelta de Feliz Navidad, todo con sonido. Incluye Noche de paz en 3/4 con la melodía en tablatura. Se ve como una hoja de acordes con grillas de compases.">
+<meta name="claude:search" content="Herramienta interactiva para aprender armonía con armónica diatónica. Tiene un círculo de quintas con acordes mayores y menores, la tablatura de la armónica en cualquier tonalidad, la escala pentatónica, un metrónomo para practicar pulso y acento, un blues de 12 compases y la vuelta de Feliz Navidad, todo con sonido. Incluye Noche de paz en 3/4 con la melodía en tablatura y Los peces en el río en tonalidad menor y 3ª posición. Se ve como una hoja de acordes con grillas de compases.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -204,6 +204,11 @@ button.lk{font:inherit;cursor:pointer;color:inherit}
 .bar .mt{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .bar .ch{font-size:11px;color:var(--muted);margin-top:4px}
 .rn.IVc{color:var(--minor)}
+.rn.V7c{color:var(--major)}
+.bar .ly{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.3}
+.beats.mini2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.beats.mini2 .beat{padding:6px}.beats.mini2 .bn{font-size:18px}
+@media (max-width:480px){.bar .ly{display:none}}
 .beats.mini3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .beats.mini3 .beat{padding:6px}.beats.mini3 .bn{font-size:18px}
 @media (max-width:480px){.bar .mel{font-size:12px}.bar .mt{font-size:10px}.bar .ch{display:none}}
@@ -469,6 +474,26 @@ button.lk{font:inherit;cursor:pointer;color:inherit}
     <div class="actions"><button class="btn primary" id="np-start" style="--accent:var(--major)">▶ Tocar Noche de paz</button><button class="btn" id="np-load">Cargar la melodía en el lector</button></div>
     <p class="hint">Cómo practicarla: contá 1-2-3 en cada compás y empezá lento. Primero tocá solo los acordes en el pulso 1 de cada compás, sosteniéndolos los 3 pulsos. Después probá la melodía, frase por frase: cada fila de la grilla es una frase. Las notas largas, como el 5 de los compases 2 y 4, duran el compás entero.</p>
   </section>
+  <section class="card" id="peces">
+    <p class="eyebrow">Canción de ejemplo · tonalidad menor · 3ª posición · compás de 2/4</p>
+    <h2 class="sec-h">Los peces en el río</h2>
+    <p class="hint" style="margin-top:0;max-width:72ch">Villancico tradicional español. Está en tonalidad menor y usa solo dos acordes que se alternan: el i (menor, la casa) y el V7 (la tensión). Cada frase es como una pregunta y una respuesta: va al V7 y vuelve al i. Va en compás de 2/4, con 2 pulsos por compás: 1-2, 1-2.</p>
+    <div class="cmp" style="margin-top:6px">
+      <div><b>Por qué en 3ª posición</b><p>En 1ª y 2ª posición la nota de casa forma un acorde mayor. Para una canción en menor se usa la 3ª posición: la armónica está un tono más abajo que la canción, y el i sale aspirando 4-5-6.</p></div>
+      <div><b>Qué armónica usar</b><p>Con tus armónicas: la de Re toca en Mi menor, la de Do en Re menor y la de Sol en La menor. Si el pianista la toca en Sol menor, como en muchas partituras, pedile que la pase a una de esas tres.</p></div>
+    </div>
+    <div class="mode-row"><span class="mode-lbl">Elegí tu armónica:</span><div class="seg" role="group" id="pz-key"><button data-v="2">Re</button><button data-v="0">Do</button><button data-v="7">Sol</button></div></div>
+    <p class="hint" id="pz-intro"></p>
+    <div class="beats mini2" id="pz-beats"></div>
+    <div class="b-grid" id="pz-grid"></div>
+    <p class="sheet-foot"><span>Cada casilla = una frase corta, de unos 2 compases</span><span>↻ El patrón i – V7 – V7 – i se repite en cada fila</span></p>
+    <div class="ctrl-grid" style="margin-top:16px">
+      <label class="ctrl"><span>Tempo: <b id="pz-bpm">88</b> pulsos por minuto</span><input type="range" id="pz-tempo" min="50" max="130" step="1" value="88"></label>
+      <div class="ctrl"><span>La armónica de ejemplo toca:</span><label class="chk" style="margin:0"><input type="checkbox" id="pz-harp" checked> Los acordes de cada frase</label></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="pz-start" style="--accent:var(--major)">▶ Tocar la vuelta</button></div>
+    <p class="hint">Cómo practicarla: cantala o escuchala y fijate en cada frase si queda "abierta", como una pregunta (V7), o si "cierra" (i). Con eso sabés qué acorde va, aunque el pianista la toque un poco distinto: es más confiable que contar casillas. El V7 con la armónica sale incompleto (soplar 5-6 da 2 de sus 4 notas), pero suena bien porque no tiene ninguna nota que choque.</p>
+  </section>
 </div>
 
 <script>
@@ -615,6 +640,7 @@ function render(){
   renderBlues();
   renderNav();
   renderNoche();
+  renderPeces();
 }
 
 const PROGS_M=[
@@ -867,6 +893,7 @@ function tStop(){
   const o=T.owner;T.owner=null;
   if(o==='r'){rIdx=-1;renderBeats();document.getElementById('r-start').textContent='▶ Empezar';}
   if(o==='b'){bBar=-1;bLick=-1;bBeat=-1;renderBlues();document.getElementById('b-start').textContent='▶ Tocar el blues';}
+  if(o==='p'){pBar=-1;pBeat=-1;renderPeces();document.getElementById('pz-start').textContent='▶ Tocar la vuelta';}
   if(o==='n'){nBar=-1;nBeat=-1;renderNoche();document.getElementById('np-start').textContent='▶ Tocar Noche de paz';}
   if(o==='f'){fBar=-1;fBeat=-1;renderNav();document.getElementById('fn-start').textContent='▶ Tocar la vuelta';}
 }
@@ -1050,6 +1077,35 @@ document.getElementById('np-start').addEventListener('click',()=>{
     uiAt(t,a,()=>{nBar=bar;nBeat=idx;renderNoche();});
   });
   if(ok) document.getElementById('np-start').textContent='■ Parar';
+});
+
+/* ---------- Los peces en el río ---------- */
+const PZ_FORM=['i','V7','V7','i','i','V7','V7','i','i','V7','V7','i','i','V7','V7','i'];
+const PZ_LY=['La Virgen se está peinando','','entre cortina y cortina','','sus cabellos son de oro','','y el peine de plata fina','','Pero mira cómo beben','los peces en el río','pero mira cómo beben','por ver al Dios nacido','Beben y beben','y vuelven a beber','los peces en el río','por ver a Dios nacer'];
+const PZ_HOLES={i:{h:[-4,-5,-6],s:'aspirar 4-5-6'},V7:{h:[5,6],s:'soplar 5-6'}};
+let pBar=-1, pBeat=-1, pHarp=true;
+function pzRoot(r){return mod(harpKey+2+(r==='V7'?7:0),12);}
+function renderPeces(){
+  document.getElementById('pz-grid').innerHTML=PZ_FORM.map((r,k)=>`<div class="bar ${k%4===3?'end':''} ${pBar===k?'now':''}"><small>${k+1}</small><span class="rn ${r==='V7'?'V7c':''}">${r}</span><b>${keyName(pzRoot(r))}${r==='i'?'m':'7'}</b><span class="hh">${PZ_HOLES[r].h.map(holeTab).join(' ')}</span><span class="hs">${PZ_HOLES[r].s}</span><span class="ly">${PZ_LY[k]||'&nbsp;'}</span></div>`).join('');
+  document.getElementById('pz-beats').innerHTML=[0,1].map(i=>`<div class="beat ${i===0?'acc':''} ${pBeat===i?'now':''}"><span class="bn">${i+1}</span></div>`).join('');
+  const S=keyName(harpKey+2);
+  document.getElementById('pz-intro').textContent=`Con tu armónica en ${keyName(harpKey)}, la canción va en ${S} menor (3ª posición): i = ${S}m y V7 = ${keyName(harpKey+9)}7.`;
+  document.querySelectorAll('#pz-key button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===harpKey)));
+}
+bindSeg('pz-key',v=>{harpKey=+v;try{localStorage.setItem('circ-harp',String(harpKey));}catch(e){}render();});
+document.getElementById('pz-harp').addEventListener('change',e=>{pHarp=e.target.checked;});
+document.getElementById('pz-tempo').addEventListener('input',e=>{const v=+e.target.value;document.getElementById('pz-bpm').textContent=v;if(T.owner==='p')T.spb=60/v;});
+document.getElementById('pz-start').addEventListener('click',()=>{
+  if(T.owner==='p'){tStop();return;}
+  const ok=tStart('p',+document.getElementById('pz-tempo').value,(beat,t,a)=>{
+    const cell=Math.floor(beat/4)%16, idx=beat%4, rn=PZ_FORM[cell], r=pzRoot(rn), iv=rn==='i'?[0,3,7]:[0,4,7,10];
+    voice(a,r-24+(idx%2?7:0),t,T.spb*0.9,0.12);
+    if(idx%2===1) iv.forEach(x=>voice(a,r-12+x,t,0.18,0.06));
+    click(a,t,idx%2===0,0.4);
+    if(pHarp&&idx===0) PZ_HOLES[rn].h.forEach(h=>reed(a,holeSemi(h),t,T.spb*3.6,0.03));
+    uiAt(t,a,()=>{pBar=cell;pBeat=idx%2;renderPeces();});
+  });
+  if(ok) document.getElementById('pz-start').textContent='■ Parar';
 });
 
 function drawKb(c){
